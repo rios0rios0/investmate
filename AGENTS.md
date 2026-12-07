@@ -26,6 +26,8 @@ make lint                 # Linting via pipelines repo
 make sast                 # Full SAST suite (CodeQL, Semgrep, Trivy, Hadolint, Gitleaks)
 ```
 
+`make lint`/`make sast` come from a silent `-include` of the pipelines checkout at `$(HOME)/Development/github.com/rios0rios0/pipelines`. If it lives elsewhere, pass `SCRIPTS_DIR=<path>`; without it, make reports "No rule to make target".
+
 ## Architecture
 
 Clean Architecture with Hexagonal (Ports & Adapters) pattern:
@@ -33,10 +35,6 @@ Clean Architecture with Hexagonal (Ports & Adapters) pattern:
 - **`cmd/main.go`** — Entry point. Wires repositories to entities, drives table rendering. Manual DI (no framework).
 - **`internal/domain/`** — Contracts layer. Contains entity business logic and repository interfaces (ports).
 - **`internal/infrastructure/`** — Implementations layer. Contains repository adapters for external data sources.
-
-### Data Flow
-
-`main()` → instantiates repository adapters → calls repository interfaces → populates ETF entity → entity calculates yields → renders ASCII table.
 
 ### Adapters
 
@@ -58,11 +56,10 @@ Tunables are compile-time constants in `cmd/main.go` — `YearsToFetch` (table c
 ## Troubleshooting
 
 - **Empty API data**: NASDAQ blocks requests without a browser-like `User-Agent` header. The repository sets one explicitly.
-- **Build errors after `go mod tidy`**: Requires Go >= 1.27.
 
 ## CI/CD
 
-Defined in `.github/workflows/default.yaml`, delegates to `rios0rios0/pipelines/.github/workflows/go-binary.yaml@main`. Triggers on push to main, tag push, PR to main, and manual dispatch.
+Defined in `.github/workflows/default.yaml`, delegates to `rios0rios0/pipelines/.github/workflows/go-binary.yaml@main`.
 
 <!-- chlog:start -->
 ## Changelog (chlog) — MANDATORY

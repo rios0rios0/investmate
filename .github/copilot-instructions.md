@@ -38,12 +38,12 @@ investmate/
 
 | Dependency | Purpose |
 |---|---|
-| `github.com/gocolly/colly` | HTML scraping framework |
+| `github.com/gocolly/colly/v2` | HTML scraping framework |
 | `github.com/olekukonko/tablewriter` | Renders ASCII tables with colour support |
 | `github.com/sirupsen/logrus` | Structured, levelled logging |
 | `github.com/stretchr/testify` | Test assertions (`assert`) and test suites (`suite`) |
 
-Go version: **1.27+** (declared in `go.mod`).
+Go version: the `go` directive in `go.mod`.
 
 ## Architecture & Design Patterns
 
@@ -76,9 +76,14 @@ go test -race ./...
 go test -coverprofile=coverage.out ./...
 go tool cover -func coverage.out
 
-# Lint (golangci-lint must be installed)
-golangci-lint run ./...
+# Lint (shared pipelines target; do not call golangci-lint directly)
+make lint
 ```
+
+`make lint` and `make sast` are pulled in from the
+[rios0rios0/pipelines](https://github.com/rios0rios0/pipelines) checkout at
+`$(HOME)/Development/github.com/rios0rios0/pipelines`; set `SCRIPTS_DIR=<path>` if it lives
+elsewhere.
 
 > **Timings:** `go test ./...` runs offline (adapter tests use `httptest` servers) and completes in
 > under 30 seconds on a standard machine. `go build` completes in under 10 seconds.
@@ -103,9 +108,11 @@ commits. SonarCloud is used for static analysis and coverage reporting.
 - Error wrapping: use `fmt.Errorf("context: %w", err)`.
 - Logging: use `logrus` with structured fields (`logger.WithError(err).Errorf(...)`).
 - Tests follow **Arrange / Act / Assert** (`// given`, `// when`, `// then` comments) and use
-  `t.Parallel()` at both the parent and sub-test levels.
-- Test functions are named `Test<Package>_<Function>` with descriptive sub-test names in the form
-  `"should … when …"`.
+  `t.Parallel()` at both the parent and sub-test levels. Exception: `TestETFTestSuite` subtests
+  run sequentially because `SetupTest` resets shared suite state.
+- Test functions are named `Test<Type>_<Method>` (`TestAPIClient_FetchJSON`), or
+  `Test<Package>_<Function>` for package-level functions (`TestMain_ProcessETF`), with
+  descriptive sub-test names in the form `"should … when …"`.
 - Exported constants use PascalCase (e.g. `YearsToFetch`, `PercentageMultiplier`); unexported use camelCase (e.g. `targetYieldPercentage`).
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/) and the project's
   [Git Flow guide](https://github.com/rios0rios0/guide/wiki/Git-Flow).
@@ -139,7 +146,7 @@ etfNames := []string{
 2. Install dependencies: `go mod download`
 3. Make changes; add or update tests under the same package as the code being changed.
 4. Run `go test ./...` to verify all tests pass.
-5. Run `golangci-lint run ./...` to check for lint issues.
+5. Run `make lint` to check for lint issues.
 6. Commit using Conventional Commits and open a pull request against `main`.
 
 ## Common Tasks
@@ -155,7 +162,8 @@ etfNames := []string{
 
 - **Empty data for an ETF** — the NASDAQ API blocks requests without a browser-like `User-Agent`.
   The repository sets one explicitly; verify it has not changed upstream.
-- **Build errors after `go mod tidy`** — ensure your local Go version is ≥ 1.27.
+- **Build errors after `go mod tidy`** — ensure your local Go toolchain is at least the `go` directive
+  in `go.mod`.
 - **Table colours not showing** — some terminals do not support ANSI colour codes; run in a
   terminal that does (e.g. `bash`, `zsh`, Windows Terminal).
 

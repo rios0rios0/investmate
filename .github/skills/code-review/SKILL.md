@@ -173,7 +173,10 @@ and YAML blocks inside Markdown.
 
 See [Tests](https://github.com/rios0rios0/guide/wiki/Tests).
 
-- `Test<Package>_<Function>` with `"should … when …"` subtests, `t.Parallel()` at both levels.
+- `Test<Type>_<Method>` (`TestAPIClient_FetchJSON`), or `Test<Package>_<Function>` for
+  package-level functions (`TestMain_ProcessETF`), with `"should … when …"` subtests and
+  `t.Parallel()` at both levels. Exception: `TestETFTestSuite` subtests run sequentially
+  because `SetupTest` resets shared suite state — do not flag them.
 - New arithmetic needs a test with a hand-checked expected value — not one derived by running the code.
 
 ### Rules that hold for every test in this repository
