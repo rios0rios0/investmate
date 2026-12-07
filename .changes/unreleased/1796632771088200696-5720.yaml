@@ -1,0 +1,3 @@
+kind: 'Changed'
+body: 'refreshed `AGENTS.md`, `.github/copilot-instructions.md`, and the code-review skill to route linting through `make lint`, document the `SCRIPTS_DIR` prerequisite, correct the `colly/v2` module path and the test naming convention, and point the Go version at `go.mod`'
+time: '2026-12-07T08:39:31.088110097Z'
