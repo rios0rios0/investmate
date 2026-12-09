@@ -22,6 +22,13 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.3.13] - 2026-12-09
+
+### Changed
+
+- refreshed `AGENTS.md`, `.github/copilot-instructions.md`, and the code-review skill to route linting through `make lint`, document the `SCRIPTS_DIR` prerequisite, correct the `colly/v2` module path and the test naming convention, and point the Go version at `go.mod`
+- updated the shared ignore rules of `rios0rios0/pipelines` in `.gitignore`
+
 ## [0.3.12] - 2026-11-16
 
 ### Changed
