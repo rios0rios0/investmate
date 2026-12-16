@@ -22,6 +22,12 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.3.14] - 2026-12-16
+
+### Changed
+
+- changed the Go version from `1.27.4` to `1.27.5`
+
 ## [0.3.13] - 2026-12-09
 
 ### Changed
