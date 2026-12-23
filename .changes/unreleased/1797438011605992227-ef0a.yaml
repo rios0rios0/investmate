@@ -1,3 +1,0 @@
-kind: 'Security'
-body: 'bumped `golang.org/x/net` from `0.62.0` to `0.64.0` (and with it `golang.org/x/sys` to `0.50.0` and `golang.org/x/text` to `0.44.0`) to fix GO-2026-7051, excessive CPU consumption in IDNA processing, which the StatusInvest crawler reaches through `colly`'
-time: '2026-12-16T16:20:11.605921346Z'

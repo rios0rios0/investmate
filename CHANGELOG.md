@@ -22,6 +22,21 @@ Exceptions are acceptable depending on the circumstances (critical bug fixes tha
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-23
+
+### Added
+
+- added `.github/CODEOWNERS` naming `@rios0rios0` the code owner of every path, so the code-owner review the default branch requires needs the owner's approval
+- added the `id-token: write` and `attestations: write` grants to the CI/CD workflow, so the shared Go binary pipeline attests the build provenance of each release's archives with GitHub artifact attestations, verifiable with `gh attestation verify <archive> --repo rios0rios0/investmate --signer-workflow rios0rios0/pipelines/.github/workflows/go-binary.yaml`
+
+### Changed
+
+- changed the Go version from `1.27.4` to `1.27.5`
+
+### Security
+
+- bumped `golang.org/x/net` from `0.62.0` to `0.64.0` (and with it `golang.org/x/sys` to `0.50.0` and `golang.org/x/text` to `0.44.0`) to fix GO-2026-7051, excessive CPU consumption in IDNA processing, which the StatusInvest crawler reaches through `colly`
+
 ## [0.3.13] - 2026-12-09
 
 ### Changed
