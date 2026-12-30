@@ -143,7 +143,8 @@ See [Go Conventions](https://github.com/rios0rios0/guide/wiki/GoLang-Conventions
 - Naming patterns: `<Operation><Entity>Command` in `<operation>_<entity>_command.go` with a
   single `Execute`; `<Entity>Repository` in `<entity>_repository.go` for the port;
   `<Library><Entity>Repository` in `<library>_<entity>_repository.go` for the adapter.
-  Repository methods read `FindByX`, `FindAllByX`, `HasX`, `Save`, `SaveAll`, `DeleteByX`.
+  Repository methods take their verb from the operation vocabulary above, with a `By<Key>`
+  suffix when they filter: `ListDividendsByETF`, `ListClosingPricesByETF`.
 - **Accept interfaces, return structs**, and keep interfaces small — a consumer that needs
   one method should not depend on a ten-method interface.
 - Logging uses Logrus imported as `logger`, with structured fields
